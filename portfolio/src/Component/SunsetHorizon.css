@@ -1,0 +1,323 @@
+/* ==========================================================
+   SUNSET HORIZON — Scrollytelling Sunset & Morphing Particle Text
+   ========================================================== */
+
+.sunset-horizon-section {
+  position: relative;
+  min-height: 155vh;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+}
+
+.sunset-horizon-sticky {
+  position: sticky;
+  top: 88px;
+  height: min(76vh, 600px);
+}
+
+.sunset-horizon-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 138, 61, 0.28);
+  background: #0a0612;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 224, 153, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 24px;
+  transition: border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.sunset-horizon-frame.phase-golden-hour {
+  border-color: rgba(255, 183, 3, 0.35);
+}
+
+.sunset-horizon-frame.phase-crimson-sunset {
+  border-color: rgba(255, 77, 109, 0.42);
+}
+
+.sunset-horizon-frame.phase-twilight-dusk {
+  border-color: rgba(157, 78, 221, 0.45);
+}
+
+/* Sky Backdrop */
+.horizon-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: background 0.9s ease, opacity 0.9s ease;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 183, 3, 0.34), transparent 56%),
+    linear-gradient(180deg, #1b1026 0%, #521d2d 52%, #9a3412 85%, #120918 100%);
+}
+
+.phase-crimson-sunset .horizon-sky {
+  background:
+    radial-gradient(circle at 50% 56%, rgba(255, 77, 109, 0.42), transparent 58%),
+    linear-gradient(180deg, #160b24 0%, #4b1236 48%, #9d174d 84%, #100818 100%);
+}
+
+.phase-twilight-dusk .horizon-sky {
+  background:
+    radial-gradient(circle at 50% 68%, rgba(157, 78, 221, 0.36), transparent 58%),
+    linear-gradient(180deg, #070512 0%, #160d30 50%, #3b1354 84%, #090612 100%);
+}
+
+/* Subtle Twilight Stars */
+.horizon-stars {
+  position: absolute;
+  inset: 0 0 38% 0;
+  z-index: 1;
+  opacity: 0.14;
+  transition: opacity 0.8s ease;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 24%, #fff3b0 90%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 28% 14%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 42% 30%, #ffd166 90%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 59% 18%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 74% 28%, #fff3b0 90%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 87% 16%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 21% 42%, #ffffff 90%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 66% 38%, #ffd166 90%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 91% 36%, #ffffff 90%, transparent 100%);
+}
+
+.phase-crimson-sunset .horizon-stars {
+  opacity: 0.42;
+}
+
+.phase-twilight-dusk .horizon-stars {
+  opacity: 0.88;
+}
+
+/* Setting Sun inside frame */
+.horizon-sun {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  width: clamp(130px, 18vw, 210px);
+  height: clamp(130px, 18vw, 210px);
+  margin-left: calc(clamp(130px, 18vw, 210px) / -2);
+  border-radius: 50%;
+  z-index: 2;
+  will-change: transform;
+}
+
+.horizon-sun-glow {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    #fff9e0 0%,
+    #ffd166 34%,
+    #fb5607 72%,
+    rgba(255, 0, 110, 0.35) 100%
+  );
+  box-shadow:
+    0 0 60px rgba(255, 190, 60, 0.72),
+    0 0 130px rgba(251, 86, 7, 0.5);
+  transition: box-shadow 0.8s ease;
+}
+
+.phase-crimson-sunset .horizon-sun-glow {
+  box-shadow:
+    0 0 70px rgba(255, 90, 60, 0.78),
+    0 0 140px rgba(255, 0, 110, 0.55);
+}
+
+.phase-twilight-dusk .horizon-sun-glow {
+  box-shadow:
+    0 0 55px rgba(217, 70, 239, 0.52),
+    0 0 110px rgba(114, 9, 183, 0.45);
+}
+
+/* Mountains & Water */
+.horizon-mountains {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.horizon-mountains svg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: 34%;
+  height: 70%;
+}
+
+.mtn-back path {
+  fill: rgba(34, 14, 44, 0.84);
+}
+
+.mtn-front path {
+  fill: rgba(15, 8, 24, 0.96);
+}
+
+.horizon-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 35%;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 10, 32, 0.98) 0%,
+    rgba(10, 6, 18, 0.99) 100%
+  );
+  border-top: 1px solid rgba(255, 183, 3, 0.25);
+  overflow: hidden;
+}
+
+.horizon-sun-reflection {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 34%;
+  height: 100%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at top center,
+    rgba(255, 209, 102, 0.55) 0%,
+    rgba(255, 77, 109, 0.26) 45%,
+    transparent 80%
+  );
+  filter: blur(8px);
+}
+
+/* Foreground Content */
+.horizon-foreground {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 920px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.horizon-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: #ffd166;
+  background: rgba(12, 8, 20, 0.65);
+  border: 1px solid rgba(255, 183, 3, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.horizon-particle-text {
+  height: clamp(90px, 16vw, 156px);
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));
+}
+
+.horizon-caption {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #f5f5f5;
+  font-size: clamp(0.92rem, 1.4vw, 1.08rem);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.horizon-phase-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.horizon-phase-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 6, 18, 0.72);
+  color: #d4d4d8;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.horizon-phase-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 183, 3, 0.65);
+  color: #fff3b0;
+}
+
+.horizon-phase-btn.is-active {
+  background: linear-gradient(135deg, rgba(255, 183, 3, 0.24), rgba(255, 0, 110, 0.28));
+  border-color: #ffd166;
+  color: #fff3b0;
+  box-shadow: 0 0 18px rgba(255, 138, 61, 0.35);
+}
+
+.horizon-hint {
+  font-size: 0.78rem;
+  color: rgba(255, 243, 176, 0.72);
+  letter-spacing: 0.04em;
+}
+
+/* Native CSS View-Timeline Entrance Glow */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes horizon-frame-reveal {
+      from {
+        opacity: 0.45;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .sunset-horizon-frame {
+      animation: horizon-frame-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizon-sun {
+    transform: translate3d(0, 40px, 0) scale(1);
+  }
+  .horizon-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .sunset-horizon-section {
+    min-height: 128vh;
+    padding: 16px 16px 48px;
+  }
+  .sunset-horizon-sticky {
+    top: 76px;
+    height: min(72vh, 520px);
+  }
+  .sunset-horizon-frame {
+    padding: 20px 16px;
+  }
+}

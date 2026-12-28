@@ -1,0 +1,285 @@
+/* ==========================================================
+   SUNSET SCROLL ANIMATION — Fixed Atmospheric Backdrop & Progress Bar
+   ========================================================== */
+
+.sunset-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1200;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(
+    90deg,
+    #fff3b0 0%,
+    #ffb703 28%,
+    #fb5607 58%,
+    #ff006e 82%,
+    #9d4edd 100%
+  );
+  box-shadow: 0 0 12px rgba(255, 138, 61, 0.75);
+}
+
+.sunset-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  overflow: hidden;
+  background: linear-gradient(180deg, #070710 0%, #100b1c 58%, #090612 100%);
+}
+
+.sunset-sky-layer {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
+.sky-golden {
+  background:
+    radial-gradient(circle at 65% 28%, rgba(255, 190, 60, 0.25), transparent 48%),
+    radial-gradient(circle at 50% 62%, rgba(251, 86, 7, 0.18), transparent 56%),
+    linear-gradient(180deg, rgba(22, 16, 40, 0.55) 0%, rgba(72, 24, 34, 0.42) 60%, rgba(16, 10, 18, 0.65) 100%);
+  opacity: 0.92;
+}
+
+.sky-crimson {
+  background:
+    radial-gradient(circle at 52% 58%, rgba(255, 77, 109, 0.28), transparent 50%),
+    radial-gradient(circle at 38% 72%, rgba(220, 20, 60, 0.2), transparent 55%),
+    linear-gradient(180deg, rgba(16, 10, 32, 0.65) 0%, rgba(86, 18, 46, 0.46) 58%, rgba(14, 8, 20, 0.75) 100%);
+  opacity: 0;
+}
+
+.sky-twilight {
+  background:
+    radial-gradient(circle at 46% 72%, rgba(114, 9, 183, 0.26), transparent 54%),
+    radial-gradient(circle at 75% 25%, rgba(58, 12, 163, 0.16), transparent 50%),
+    linear-gradient(180deg, #05050d 0%, #0d0a1f 55%, #120822 100%);
+  opacity: 0;
+}
+
+.sunset-sun-orb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: clamp(190px, 24vw, 340px);
+  height: clamp(190px, 24vw, 340px);
+  margin-left: calc(clamp(190px, 24vw, 340px) / -2);
+  border-radius: 50%;
+  z-index: 1;
+  transform: translate3d(14vw, 10vh, 0) scale(1);
+  will-change: transform, opacity;
+}
+
+.sunset-sun-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    #fff7d6 0%,
+    #ffd166 26%,
+    #ff7b54 55%,
+    rgba(255, 0, 110, 0.45) 78%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 80px rgba(255, 183, 3, 0.48),
+    0 0 160px rgba(251, 86, 7, 0.32),
+    0 0 240px rgba(255, 0, 110, 0.2);
+}
+
+/* Parallax Horizon Ridges */
+.sunset-ridge {
+  position: absolute;
+  left: -4%;
+  width: 108%;
+  bottom: 16vh;
+  will-change: transform;
+}
+
+.sunset-ridge svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ridge-far {
+  z-index: 2;
+  bottom: 17vh;
+}
+.ridge-far path {
+  fill: rgba(34, 15, 42, 0.72);
+}
+
+.ridge-mid {
+  z-index: 3;
+  bottom: 16vh;
+}
+.ridge-mid path {
+  fill: rgba(20, 10, 28, 0.86);
+}
+
+.ridge-near {
+  z-index: 4;
+  bottom: 15vh;
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+.ridge-near path {
+  fill: rgba(9, 6, 16, 0.96);
+}
+
+.sunset-shoreline-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 15vh;
+  height: 2px;
+  z-index: 4;
+  background: linear-gradient(
+    90deg,
+    transparent 5%,
+    rgba(255, 138, 61, 0.22) 30%,
+    rgba(255, 209, 102, 0.45) 50%,
+    rgba(255, 0, 110, 0.22) 70%,
+    transparent 95%
+  );
+  filter: blur(1px);
+}
+
+.sunset-wave-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+}
+
+/* ==========================================================
+   NATIVE CSS SCROLL-DRIVEN ANIMATIONS
+   ========================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes sunset-progress-grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes sun-descent {
+      0% {
+        transform: translate3d(14vw, 10vh, 0) scale(1);
+        opacity: 1;
+      }
+      45% {
+        transform: translate3d(3vw, 40vh, 0) scale(1.2);
+        opacity: 0.98;
+      }
+      78% {
+        transform: translate3d(-4vw, 66vh, 0) scale(1.08);
+        opacity: 0.82;
+      }
+      100% {
+        transform: translate3d(-8vw, 84vh, 0) scale(0.92);
+        opacity: 0.14;
+      }
+    }
+
+    @keyframes sky-golden-fade {
+      0% { opacity: 1; }
+      55% { opacity: 0.12; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes sky-crimson-arc {
+      0% { opacity: 0; }
+      42% { opacity: 0.95; }
+      80% { opacity: 0.25; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes sky-twilight-rise {
+      0% { opacity: 0; }
+      45% { opacity: 0.35; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes parallax-ridge-far {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-16px, 14px, 0); }
+    }
+
+    @keyframes parallax-ridge-mid {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(22px, 22px, 0); }
+    }
+
+    @keyframes parallax-ridge-near {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-28px, 30px, 0); }
+    }
+
+    .sunset-scroll-progress {
+      animation: sunset-progress-grow auto linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .sunset-sun-orb {
+      animation: sun-descent auto linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .sky-golden {
+      animation: sky-golden-fade auto linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .sky-crimson {
+      animation: sky-crimson-arc auto linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .sky-twilight {
+      animation: sky-twilight-rise auto linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .ridge-far {
+      animation: parallax-ridge-far auto linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .ridge-mid {
+      animation: parallax-ridge-mid auto linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .ridge-near {
+      animation: parallax-ridge-near auto linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunset-scroll-progress {
+    display: none;
+  }
+
+  .sunset-sun-orb {
+    transform: translate3d(8vw, 24vh, 0) scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 768px) {
+  .ridge-far { bottom: 16vh; }
+  .ridge-mid { bottom: 15vh; }
+  .ridge-near { bottom: 14vh; }
+  .sunset-shoreline-glow { bottom: 14vh; }
+}

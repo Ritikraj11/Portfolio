@@ -1,11 +1,17 @@
 import './Hero.css';
-import React, { useState, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Typewriter } from 'react-simple-typewriter';
+import { FaPause, FaPlay } from 'react-icons/fa';
 import profileImage from '../assets/professional_pic.jpg';
-import { FaFilePdf } from 'react-icons/fa';
-import HireMe from './Hireme';
 import WhatIDo from './WhatIDo';
+import ParticleText from './ParticleText';
+
+const HERO_PHRASES = [
+  { label: 'Ritik Raj', text: 'RITIK RAJ' },
+  { label: 'Full Stack Dev', text: 'FULL STACK DEV' },
+  { label: 'Design · Code · Ship', text: 'CODE · SHIP' },
+];
 
 /* ---------- Motion variants ---------- */
 const staggerContainer = {
@@ -18,14 +24,44 @@ const itemUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const wordUp = {
-  hidden: { opacity: 0, y: 60, rotateX: -35 },
-  show: { opacity: 1, y: 0, rotateX: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } },
-};
-
 const Hero = () => {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [particlesPaused, setParticlesPaused] = useState(false);
+  const heroRef = useRef(null);
   const imgWrapRef = useRef(null);
+  const scrollDisperseRef = useRef(0);
+
+  // Auto-cycle hero particle text when active & motion allowed
+  useEffect(() => {
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (particlesPaused || motionQuery.matches) return undefined;
+
+    const timer = setInterval(() => {
+      setPhraseIdx((prev) => (prev + 1) % HERO_PHRASES.length);
+    }, 6200);
+
+    return () => clearInterval(timer);
+  }, [particlesPaused]);
+
+  // Gently disperse hero particle text like sunset embers as user scrolls down
+  useEffect(() => {
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const onScroll = () => {
+      if (motionQuery.matches || !heroRef.current) {
+        scrollDisperseRef.current = 0;
+        return;
+      }
+      const rect = heroRef.current.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height * 0.68)));
+      scrollDisperseRef.current = progress;
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -36,12 +72,16 @@ const Hero = () => {
 
   const resetTilt = () => setTilt({ rx: 0, ry: 0 });
 
-  return (
-    <section className="hero" onMouseMove={handleMove} onMouseLeave={resetTilt}>
-      {/* 🌊 Particle wave background (full-screen canvas) */}
+  const handleCanvasClick = () => {
+    setPhraseIdx((prev) => (prev + 1) % HERO_PHRASES.length);
+  };
 
-      {/* 🫧 Bubbles */}
-      <ul className="bubbles">
+  const currentPhrase = HERO_PHRASES[phraseIdx];
+
+  return (
+    <section ref={heroRef} className="hero" onMouseMove={handleMove} onMouseLeave={resetTilt}>
+      {/* Floating Sunset Embers */}
+      <ul className="bubbles" aria-hidden="true">
         {Array.from({ length: 12 }).map((_, i) => (
           <li key={i}></li>
         ))}
@@ -49,19 +89,57 @@ const Hero = () => {
 
       <div className="hero-wrapper">
         <div className="hero-content">
-          {/* ===== LEFT: Text ===== */}
+          {/* ===== LEFT: Particle Text + Intro ===== */}
           <div className="hero-text">
-            <motion.h1
-              className="hero-title"
-              variants={staggerContainer}
+            <motion.span
+              className="hero-eyebrow"
+              variants={itemUp}
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, amount: 0.3 }}
             >
-              <motion.span className="word" variants={wordUp}>Hi,</motion.span>
-              <motion.span className="word" variants={wordUp}>I'm</motion.span>
-              <motion.span className="name" variants={wordUp}>Ritik Raj</motion.span>
-            </motion.h1>
+              Hi, I&apos;m
+            </motion.span>
+
+            <h1 className="sr-only">
+              Hi, I&apos;m Ritik Raj — Full Stack Developer &amp; Software Engineer
+            </h1>
+
+            <div className="hero-particle-stage">
+              <ParticleText
+                text={currentPhrase.text}
+                paused={particlesPaused}
+                scrollDisperseRef={scrollDisperseRef}
+                className="hero-particle-canvas"
+                ariaLabel={`Interactive particle text reading ${currentPhrase.label}`}
+                onClick={handleCanvasClick}
+              />
+
+              <div className="hero-particle-controls">
+                <div className="phrase-pills" role="group" aria-label="Switch headline">
+                  {HERO_PHRASES.map((item, idx) => (
+                    <button
+                      key={item.text}
+                      type="button"
+                      className={`phrase-pill ${idx === phraseIdx ? 'active' : ''}`}
+                      onClick={() => setPhraseIdx(idx)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  className="particle-toggle-btn"
+                  onClick={() => setParticlesPaused((prev) => !prev)}
+                  aria-label={particlesPaused ? 'Play particle animation' : 'Pause particle animation'}
+                >
+                  {particlesPaused ? <FaPlay /> : <FaPause />}
+                  <span>{particlesPaused ? 'Play' : 'Pause'}</span>
+                </button>
+              </div>
+            </div>
 
             <motion.p
               variants={itemUp}
@@ -106,8 +184,7 @@ const Hero = () => {
                 whileHover={{
                   scale: 1.05,
                   y: -3,
-                  boxShadow: '0 0 35px rgba(0, 255, 102, 0.65)',
-                  borderColor: 'var(--accent-lime)',
+                  boxShadow: '0 0 35px rgba(255, 138, 61, 0.65)',
                 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 18 }}
@@ -122,9 +199,9 @@ const Hero = () => {
                 whileHover={{
                   scale: 1.05,
                   y: -3,
-                  backgroundColor: 'var(--accent-lime)',
-                  color: '#020617',
-                  boxShadow: '0 0 30px rgba(0, 255, 102, 0.7)',
+                  backgroundColor: '#ffb703',
+                  color: '#0a0612',
+                  boxShadow: '0 0 30px rgba(255, 183, 3, 0.7)',
                 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 18 }}
@@ -172,6 +249,7 @@ const Hero = () => {
       {/* Scroll indicator */}
       <motion.div
         className="scroll-indicator"
+        aria-hidden="true"
         animate={{ y: [0, 12, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
       >

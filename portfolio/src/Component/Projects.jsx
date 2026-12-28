@@ -6,6 +6,17 @@ import HireMe from './Hireme';
 
 const allProjects = [
   {
+    title: 'Physics Mirror — EdTech ERP & Learning Portal',
+    category: ['Full Stack', 'Frontend'],
+    badge: '160+ Active Students',
+    description:
+      'Decoupled MERN EdTech ERP & learning portal currently used by 160+ students for daily operations, digital attendance, 3-tier RBAC (Admin, Faculty, Student), automated fee calculation with printable invoices (90% faster workflows), and hardened security (rate limiting, HSTS, CSP, CORS).',
+    techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Vite', 'Tailwind CSS', 'JWT RBAC'],
+    image: '/images/physics-mirror.png',
+    liveLink: 'https://physicsmirror.co.in/',
+    githubLink: '#'
+  },
+  {
     title: 'Cultural Club Website',
     category: 'Full Stack',
     description: 'Responsive college club website with MongoDB, Express, Node.js, and pure JS.',
@@ -80,7 +91,9 @@ const Project = () => {
 
   const filteredProjects = filter === 'All'
     ? allProjects
-    : allProjects.filter(p => p.category === filter);
+    : allProjects.filter((p) =>
+        Array.isArray(p.category) ? p.category.includes(filter) : p.category === filter
+      );
 
   return (
     <section className="projects-section">
@@ -113,6 +126,9 @@ const Project = () => {
             >
               <div className="project-image">
                 <img src={project.image} alt={project.title} />
+                {project.badge && (
+                  <span className="project-highlight-badge">{project.badge}</span>
+                )}
               </div>
               <div className="project-info">
                 <h3>{project.title}</h3>

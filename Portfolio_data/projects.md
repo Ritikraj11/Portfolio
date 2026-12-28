@@ -1,5 +1,13 @@
 # Projects
 
+## Physics Mirror — Scalable EdTech ERP & Learning Portal
+
+- Category: Full Stack and Frontend
+- Description: End-to-end decoupled MERN EdTech ERP & learning portal supporting daily institute operations, digital attendance, financial bookkeeping, and learning portals for 160+ active students.
+- Technologies: React.js, Node.js, Express.js, MongoDB, Vite, Tailwind CSS, REST APIs, JWT, RBAC
+- Live link: https://physicsmirror.co.in/
+- Highlights: Streamlined fee collection workflows by 90% with search-by-name due calculations and printable official invoices; engineered 3-tier Role-Based Access Control (Admin, Faculty, Student) with stateless JWT and React route guards; hardened security with sliding-window IP rate limiters, trust proxy, CORS policies, and HSTS/CSP/X-Frame headers.
+
 ## Cultural Club Website
 
 - Category: Full Stack

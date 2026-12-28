@@ -22,6 +22,11 @@ const journeyData = [
     title: '💼 Projects',
     items: [
       {
+        name: 'Physics Mirror — Scalable EdTech ERP & Learning Portal',
+        description: 'Built an end-to-end decoupled MERN EdTech ERP hosted on Vercel and Render, currently used by 160+ students for digital attendance, 3-tier RBAC (Admin/Faculty/Student), and automated fee bookkeeping with printable invoices.',
+        date: 'https://physicsmirror.co.in/'
+      },
+      {
         name: 'Cultural CLub Website ',
         description: 'Built a full-stack Cultural Club Website Using HTML,CSS,JS, Node.js, Express, and MongoDB.',
         date: 'December 2024'

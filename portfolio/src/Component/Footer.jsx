@@ -8,7 +8,7 @@ import {
   FaArrowUp,
 } from 'react-icons/fa';
 
-const Footer = ({ darkMode, setDarkMode }) => {
+const Footer = () => {
   const [showScroll, setShowScroll] = useState(false);
 
   // Show scroll-to-top button
@@ -91,11 +91,6 @@ const Footer = ({ darkMode, setDarkMode }) => {
           <p className="footer-email">
             <FaEnvelope /> ritik737091@gmail.com
           </p>
-          <div className="theme-toggle">
-            <button onClick={() => setDarkMode(!darkMode)}>
-              {darkMode ? '🌞 Light Mode' : '🌙 Dark Mode'}
-            </button>
-          </div>
         </div>
       </footer>
 
