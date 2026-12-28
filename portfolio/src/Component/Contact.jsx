@@ -1,7 +1,19 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import { FaGithub, FaInstagram, FaLinkedin, FaWhatsapp, FaChevronDown } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import './Contact.css';
+
+function generateToken() {
+  const bytes = new Uint8Array(32);
+  if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+    window.crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < bytes.length; i++) {
+      bytes[i] = Math.floor(Math.random() * 256);
+    }
+  }
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 const Contact = () => {
   const formRef = useRef();
@@ -12,23 +24,16 @@ const Contact = () => {
   });
   const [loading, setLoading] = useState(false);
   const [activeIndex, setActiveIndex] = useState(null);
-  const [csrfToken, setCsrfToken] = useState('');
+  const [csrfToken, setCsrfToken] = useState(generateToken);
   const [requestCount, setRequestCount] = useState(0);
-
-  // Generate CSRF token
-  useEffect(() => {
-    const generateToken = () => crypto.randomBytes(32).toString('hex');
-    setCsrfToken(generateToken());
-  }, []);
 
   const handleChange = (e) => {
     setFormData(prev => ({
       ...prev,
       [e.target.name]: e.target.value
     }));
-    // Reset CSRF on form changes to prevent replay attacks
     if (requestCount > 0) {
-      setCsrfToken(crypto.randomBytes(32).toString('hex'));
+      setCsrfToken(generateToken());
     }
   };
 
@@ -61,12 +66,6 @@ const Contact = () => {
       return;
     }
 
-    // CSRF protection
-    if (!csrfToken || csrfToken.length === 0) {
-      alert('❌ Security token missing');
-      return;
-    }
-
     setLoading(true);
     setRequestCount(prev => prev + 1);
 
@@ -75,7 +74,7 @@ const Contact = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-CSRF-Token': csrfToken
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           name: formData.user_name.trim(),
@@ -84,7 +83,7 @@ const Contact = () => {
         })
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         if (response.status === 429) {
@@ -98,8 +97,7 @@ const Contact = () => {
       alert('✅ Message sent successfully!');
       formRef.current.reset();
       setFormData({ user_name: '', user_email: '', message: '' });
-      // Generate new CSRF token after successful submission
-      setCsrfToken(crypto.randomBytes(32).toString('hex'));
+      setCsrfToken(generateToken());
       setRequestCount(0);
     } catch (error) {
       console.error('❌ Submission error:', error);
